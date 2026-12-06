@@ -20,12 +20,14 @@ Para testar em um iPhone físico a partir do Windows, use um cliente Expo compat
 
 ## Estrutura atual
 
-- `src/app/`: layout de navegação, apresentação e login.
+- `src/app/`: layout de navegação, apresentação, login, cadastro (`/signup`) e recuperação de senha (`/forgot-password`).
 - `assets/`: logotipo, splash e ícones referenciados pelo aplicativo e pela configuração nativa.
-- `tests/`: testes do redirecionamento da apresentação para o login.
+- `tests/`: testes do redirecionamento da apresentação e da navegação entre login, cadastro e recuperação de senha.
 - `app.json`, `metro.config.js` e `tsconfig.json`: configurações Expo, Metro e TypeScript.
 
-A tela de login é visual: autenticação, recuperação de senha e cadastro ainda não estão integrados.
+As telas de login, cadastro e recuperação de senha são visuais: autenticação, envio de e-mail e criação de conta ainda não estão integrados. No login, “Criar conta” abre o cadastro e “Esqueci minha senha” abre a recuperação. Os controles de voltar retornam ao login. “Enviar link de recuperação” informa que o envio está indisponível, sem simular um e-mail enviado.
+
+Após adicionar rotas, inicie o Expo com `npm start` para atualizar os tipos gerados em `.expo/` antes de executar `npm run typecheck`.
 
 ## Validação multiplataforma
 

@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useRef, useState } from 'react';
 import type { ComponentRef } from 'react';
@@ -16,6 +16,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function LoginScreen() {
+  const router = useRouter();
   const passwordInput = useRef<ComponentRef<typeof TextInput>>(null);
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(null);
@@ -78,7 +79,7 @@ export default function LoginScreen() {
                   <Text style={styles.label}>Senha</Text>
                   <Pressable
                     accessibilityRole="button"
-                    onPress={() => setNotice('A recuperação de senha ainda não está disponível.')}
+                    onPress={() => router.push('/forgot-password')}
                     style={styles.linkTarget}
                   >
                     <Text style={styles.smallLink}>Esqueci minha senha</Text>
@@ -134,7 +135,7 @@ export default function LoginScreen() {
               <Text style={styles.description}>Não tem conta?</Text>
               <Pressable
                 accessibilityRole="button"
-                onPress={() => setNotice('A criação de conta ainda não está disponível.')}
+                onPress={() => router.push('/signup')}
                 style={styles.linkTarget}
               >
                 <Text style={styles.link}>Criar conta</Text>
